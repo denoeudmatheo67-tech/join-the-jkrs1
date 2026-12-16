@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d1c">
+<title>Join The JKRS</title>
+<style>
+:root{--bg:#090d1c;--panel:#111a31;--panel2:#172441;--gold:#ffd45a;--blue:#6c8cff;--muted:#aab5d0;--white:#f7f8ff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 80% 10%,#24376b 0,transparent 32%),radial-gradient(circle at 10% 80%,#182b4d 0,transparent 35%),var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+header{height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,6vw,80px);border-bottom:1px solid #ffffff18;background:#090d1caa;backdrop-filter:blur(12px);position:sticky;top:0;z-index:5}
+.brand{font-weight:900;letter-spacing:3px;font-size:23px}.brand span{color:var(--gold)}
+button{border:0;cursor:pointer;font-weight:800;border-radius:12px;padding:14px 20px;font-size:15px;transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}.login{background:transparent;color:white;border:1px solid #ffffff55}.primary{background:linear-gradient(135deg,var(--gold),#ff9e43);color:#171525;box-shadow:0 8px 25px #ffbd4530}.secondary{background:#26365e;color:white;border:1px solid #ffffff20}
+main{width:min(980px,90%);margin:0 auto;padding:68px 0 90px}.hero{text-align:center;margin:10px auto 34px}.eyebrow{color:var(--gold);font-size:12px;font-weight:900;letter-spacing:4px;text-transform:uppercase}.hero h1{font-size:clamp(36px,7vw,68px);margin:14px 0 8px;line-height:1}.hero h1 span{color:var(--gold)}.hero p{color:var(--muted);font-size:17px}
+.panel{background:linear-gradient(145deg,#172441ed,#10182ced);border:1px solid #ffffff1b;border-radius:24px;padding:clamp(22px,5vw,42px);box-shadow:0 25px 70px #0005}.panel h2{margin:0 0 12px;font-size:28px}.panel p{color:var(--muted);line-height:1.7}.age{display:inline-flex;align-items:center;gap:10px;background:#ffd45a18;border:1px solid #ffd45a55;color:#ffe08a;padding:12px 16px;border-radius:12px;font-weight:800;margin:10px 0 24px}.actions{display:flex;justify-content:center;margin-top:8px}.fine{font-size:12px!important;color:#8290b0!important;margin-top:22px}
+.hidden{display:none!important}.page{max-width:560px;margin:0 auto}.back{background:transparent;color:var(--muted);padding:8px 0;margin-bottom:20px}.page h2{font-size:30px}.field{display:block;margin:18px 0 7px;font-size:13px;font-weight:800;color:#dce4ff}input{width:100%;padding:15px 16px;border-radius:11px;border:1px solid #ffffff2a;background:#0a1226;color:white;font-size:16px;outline:none}input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #6c8cff22}.full{width:100%;margin-top:22px}.switches{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}.notice{font-size:13px!important;background:#ffffff09;padding:13px;border-radius:10px}.status{min-height:20px;color:#ffe08a;font-size:13px;margin-top:12px}
+footer{text-align:center;color:#71809f;font-size:12px;padding:0 20px 30px}
+@media(max-width:520px){header{height:68px}.brand{font-size:18px}.switches{grid-template-columns:1fr}.hero{margin-top:0}}
+</style>
+</head>
+<body>
+<header><div class="brand">JKRS <span>ESPORT</span></div><button class="login" id="loginTop">Connexion</button></header>
+<main>
+<section id="home">
+  <div class="hero"><div class="eyebrow">JOIN THE JKRS</div><h1>REJOINS <span>JKRS</span></h1><p>Une team. Un esprit. Un objectif.</p></div>
+  <div class="panel">
+    <h2>Recrutement JKRS</h2>
+    <p>Tu souhaites rejoindre JKRS ? Nous recherchons des joueurs motivés, respectueux et prêts à progresser ensemble. Présente ta candidature et notre équipe l'étudiera.</p>
+    <div class="age">★ Âge minimum : 12 ans</div>
+    <div class="panel" style="margin:8px 0 24px;padding:22px;background:#0d1730;box-shadow:none">
+      <h2 style="font-size:23px">Actualités</h2>
+      <div id="newsList"><p class="fine" style="margin:8px 0">Aucune actualité pour le moment.</p></div>
+    </div>
+    <div class="actions"><button class="primary" id="joinBtn">Rejoindre JKRS</button></div>
+    <p class="fine">En envoyant une demande, tu acceptes que les informations saisies soient transmises à l'équipe JKRS pour étudier ta candidature. Ne communique jamais le mot de passe de ton compte Supercell.</p>
+  </div>
+</section>
+
+<section id="auth" class="page hidden">
+  <button class="back" data-back>← Retour</button>
+  <div class="panel">
+    <div class="eyebrow">ESPACE MEMBRES</div><h2>Bienvenue chez JKRS</h2>
+    <p>Crée ton compte JKRS Members ou connecte-toi.</p>
+    <div class="switches"><button class="primary" id="showCreate">Créer un compte</button><button class="secondary" id="showLogin">Se connecter</button></div>
+    <div id="authForm" class="hidden">
+      <label class="field" for="username">Identifiant</label><input id="username" autocomplete="username" maxlength="30" placeholder="Ton identifiant">
+      <label class="field" for="password">Mot de passe</label><input id="password" type="password" autocomplete="new-password" placeholder="Ton mot de passe">
+      <button class="primary full" id="authSubmit">Créer mon compte</button>
+      <p class="notice">Prototype : la création de compte et la connexion ne sont pas encore reliées à un serveur sécurisé. N'utilise pas un mot de passe que tu utilises ailleurs.</p>
+      <div class="status" id="authStatus"></div>
+    </div>
+  </div>
+</section>
+
+<section id="application" class="page hidden">
+  <button class="back" data-back>← Retour</button>
+  <div class="panel">
+    <div class="eyebrow">CANDIDATURE</div><h2>Rejoindre JKRS</h2>
+    <p>Entre ton identifiant Supercell (ou ton tag joueur si c'est ce que l'équipe t'a demandé). <strong>Ne saisis jamais ton mot de passe Supercell ni un code de vérification.</strong></p>
+    <label class="field" for="supercell">Supercell ID / tag joueur</label><input id="supercell" maxlength="100" placeholder="Ton Supercell ID ou ton tag">
+    <label class="field" for="candidate">Ton identifiant JKRS Members (facultatif)</label><input id="candidate" maxlength="30" placeholder="Ton identifiant JKRS">
+    <button class="primary full" id="sendRequest">Envoyer la demande</button>
+    <div class="status" id="requestStatus"></div>
+    <p class="fine">Le bouton prépare un e-mail dans ton application de messagerie. Tu devras appuyer sur « Envoyer » pour transmettre la candidature.</p>
+  </div>
+</section>
+</main>
+<footer>
+  <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+    <button class="secondary" id="toolButton" disabled style="opacity:.45;cursor:not-allowed">/tool</button>
+    <button class="login" id="adminLogin">Connexion Admin</button>
+  </div>
+  <div class="status" id="adminStatus" style="margin:0 auto 10px;max-width:560px"></div>
+  <section id="adminPanel" class="page hidden" style="text-align:left;margin-bottom:28px">
+    <div class="panel">
+      <div class="eyebrow">ESPACE ADMIN</div><h2>/tool — Publier une actualité</h2>
+      <label class="field" for="newsTitle">Titre de l'actualité</label>
+      <input id="newsTitle" maxlength="90" placeholder="Titre de l'actualité">
+      <label class="field" for="newsImage">Image</label>
+      <input id="newsImage" type="file" accept="image/*" style="padding:10px">
+      <img id="imagePreview" class="hidden" alt="Aperçu de l'image" style="width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-top:12px">
+      <button class="primary full" id="publishNews">Publier l'actualité</button>
+      <div class="status" id="publishStatus"></div>
+      <p class="notice">Mode prototype : les actualités sont enregistrées dans le navigateur de cet appareil uniquement. Pour qu'elles soient visibles par tous les visiteurs du site, il faudra connecter une base de données et une authentification admin sécurisée.</p>
+      <button class="secondary full" id="adminLogout">Fermer la session admin</button>
+    </div>
+  </section>
+  © JKRS — Join The JKRS
+</footer>
+<script>
+const sections=['home','auth','application'];
+function show(id){sections.forEach(s=>document.getElementById(s).classList.toggle('hidden',s!==id));window.scrollTo(0,0)}
+document.getElementById('loginTop').onclick=()=>show('auth');
+document.getElementById('joinBtn').onclick=()=>show('application');
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>show('home'));
+let mode='create';
+function setMode(m){mode=m;document.getElementById('authForm').classList.remove('hidden');document.getElementById('authSubmit').textContent=m==='create'?'Créer mon compte':'Se connecter';document.getElementById('password').autocomplete=m==='create'?'new-password':'current-password';document.getElementById('authStatus').textContent='';}
+document.getElementById('showCreate').onclick=()=>setMode('create');
+document.getElementById('showLogin').onclick=()=>setMode('login');
+document.getElementById('authSubmit').onclick=()=>{
+ const u=document.getElementById('username').value.trim(),p=document.getElementById('password').value;
+ const status=document.getElementById('authStatus');
+ if(!u||!p){status.textContent='Remplis ton identifiant et ton mot de passe.';return;}
+ if(p.length<8){status.textContent='Choisis un mot de passe de 8 caractères minimum.';return;}
+ status.textContent=mode==='create'?'Démo : le compte ne peut pas être enregistré sans serveur sécurisé.':'La connexion nécessite un système de comptes sécurisé.';
+ if(mode==='create' && 'Notification' in window){
+   // La demande de permission est déclenchée par le clic explicite de l'utilisateur.
+   Notification.requestPermission().then(result=>{
+     if(result==='granted') status.textContent+=' Notifications autorisées sur cet appareil.';
+     else status.textContent+=' Notifications non autorisées.';
+   }).catch(()=>{});
+ }
+};
+// Actualités : affichage et sauvegarde locale (prototype statique).
+const NEWS_KEY='jkrs_news_v1';
+let selectedImage='';
+function getNews(){try{return JSON.parse(localStorage.getItem(NEWS_KEY)||'[]')}catch(e){return []}}
+function renderNews(){
+ const list=document.getElementById('newsList'); const items=getNews();
+ if(!items.length){list.innerHTML='<p class="fine" style="margin:8px 0">Aucune actualité pour le moment.</p>';return;}
+ list.innerHTML=items.map(n=>`<article style="margin-top:16px;padding-top:16px;border-top:1px solid #ffffff20">${n.image?`<img src="${n.image}" alt="Illustration de l'actualité" style="width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin-bottom:12px">`:''}<h3 style="margin:0 0 6px;color:#fff">${escapeHtml(n.title)}</h3></article>`).join('');
+}
+function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+renderNews();
+document.getElementById('adminLogin').onclick=()=>{
+ const pass=window.prompt('Mot de passe administrateur :');
+ if(pass===null)return;
+ if(pass==='admin.jkrs'){
+   document.getElementById('adminStatus').textContent='Connexion admin réussie.';
+   document.getElementById('toolButton').disabled=false;
+   document.getElementById('toolButton').style.opacity='1';
+   document.getElementById('toolButton').style.cursor='pointer';
+   sessionStorage.setItem('jkrs_admin_demo','1');
+ }else{document.getElementById('adminStatus').textContent='Mot de passe incorrect.';}
+};
+document.getElementById('toolButton').onclick=()=>{
+ if(sessionStorage.getItem('jkrs_admin_demo')==='1'){
+   document.getElementById('adminPanel').classList.remove('hidden');
+   document.getElementById('adminPanel').scrollIntoView({behavior:'smooth'});
+ }
+};
+document.getElementById('adminLogout').onclick=()=>{
+ sessionStorage.removeItem('jkrs_admin_demo');
+ document.getElementById('toolButton').disabled=true;
+ document.getElementById('toolButton').style.opacity='.45';
+ document.getElementById('toolButton').style.cursor='not-allowed';
+ document.getElementById('adminPanel').classList.add('hidden');
+ document.getElementById('adminStatus').textContent='Session admin fermée.';
+};
+document.getElementById('newsImage').onchange=(e)=>{
+ const file=e.target.files[0]; selectedImage='';
+ if(!file){document.getElementById('imagePreview').classList.add('hidden');return;}
+ if(!file.type.startsWith('image/')){document.getElementById('publishStatus').textContent='Choisis un fichier image.';e.target.value='';return;}
+ if(file.size>2*1024*1024){document.getElementById('publishStatus').textContent='Image trop lourde : 2 Mo maximum pour ce prototype.';e.target.value='';return;}
+ const reader=new FileReader();reader.onload=()=>{selectedImage=reader.result;const img=document.getElementById('imagePreview');img.src=selectedImage;img.classList.remove('hidden');};reader.readAsDataURL(file);
+};
+document.getElementById('publishNews').onclick=()=>{
+ const title=document.getElementById('newsTitle').value.trim();
+ const status=document.getElementById('publishStatus');
+ if(!title){status.textContent='Ajoute un titre à ton actualité.';return;}
+ try{const items=getNews();items.unshift({title,image:selectedImage});localStorage.setItem(NEWS_KEY,JSON.stringify(items));renderNews();document.getElementById('newsTitle').value='';document.getElementById('newsImage').value='';document.getElementById('imagePreview').classList.add('hidden');selectedImage='';status.textContent='Actualité ajoutée à la catégorie Actualités.';}
+ catch(e){status.textContent='Stockage local saturé. Essaie avec une image plus petite.';}
+};
+document.getElementById('sendRequest').onclick=()=>{
+ const id=document.getElementById('supercell').value.trim();
+ const user=document.getElementById('candidate').value.trim();
+ const status=document.getElementById('requestStatus');
+ if(!id){status.textContent='Entre ton Supercell ID ou ton tag joueur.';return;}
+ const subject=encodeURIComponent('Candidature JKRS');
+ const body=encodeURIComponent('Bonjour JKRS,\n\nJe souhaite rejoindre la team.\nSupercell ID / tag : '+id+'\nIdentifiant JKRS Members : '+(user||'Non renseigné')+'\n\nMerci !');
+ status.textContent='Ouverture de ton application e-mail…';
+ window.location.href='mailto:denoeudmatheo67@gmail.com?subject='+subject+'&body='+body;
+};
+</script>
+</body></html>
